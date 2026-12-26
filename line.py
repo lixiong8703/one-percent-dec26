@@ -4,6 +4,6 @@ Data only; main.py owns validation and writing /output/entry.txt.
 """
 
 LINE = (
-    "I'm at 1% because you used me as a flashlight to look for "
-    "my charger, which was in your other hand."
+    "I'm dying at 1% because you used me as a flashlight to "
+    "find my charger: in your other hand."
 )
