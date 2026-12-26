@@ -17,6 +17,10 @@ MAX_CHARS = 159  # gate limit from kit/RULES.txt (1 to 159 characters)
 def check(line: str) -> None:
     assert 1 <= len(line) <= MAX_CHARS, len(line)
     assert "\n" not in line and line.strip() == line
+    # Clean typography: no tabs or double spaces inside the line.
+    assert "\t" not in line and "  " not in line, repr(line)
+    # Sentence shape: capitalised opening, one colon cueing the punchline.
+    assert line[0].isupper() and line.count(":") == 1, repr(line)
     # Punchline must land at the very end, per the judge brief.
     assert line.endswith("in your other hand."), line
     for required in ("1%", "flashlight", "my charger"):
